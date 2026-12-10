@@ -31,6 +31,10 @@
 - [x] is `Regex` pattern and match
 - [x] is `Date`, `PastDate`, `FutureDate`, `Today` with custom formats
 - [x] is `Lowercase`, `Uppercase`, `Alpha`, `Alphanumerical`, `Digits`, `Boolean`, `Int`, `Float`, `HexStr`
+- [x] is `Slug`, `Username`, `KebabCase`, `SnakeCase`, `CamelCase`, `PascalCase`
+- [x] is `Numeric`, `Binary`, `Octal`, `Scientific`, `Ascii`, `Blank`, `ExactLength`
+- [x] is `Base16`, `SHA1`, `SHA256`, `SHA512`, `JWT`, `Token`
+- [x] is `MAC`, `Hostname`, `PhoneE164`, `SemVer`
 - [x] is `Length`: `isEmpty`, `isNotEmpty`, `isMin`, `isMax`, `isBetween`
 - [x] is `Color`: `Hex`, `Rgb`, `Rgba`, `Hsl`, `Hsla`, `Hsv`, `Hwb`, `Cmyk`, `Lab`, `Lch`, `Oklab`, `Oklch`, `NamedColor`, `Transparent` (CSS Color 4)
 - [x] is `Country` and `Swift` (needs `-d:validoExtras`)
@@ -80,6 +84,35 @@ assert isNotEmpty("x")
 assert isMin("hello", 3)
 assert isMax("hello", 10)
 assert isBetween("hello", (2, 8))
+assert isExactLength("hello", 5)
+
+assert isSlug("hello-world-123")
+assert isUsername("john_doe.99")
+assert isKebabCase("hello-world")
+assert isSnakeCase("hello_world")
+assert isCamelCase("helloWorld")
+assert isPascalCase("HelloWorld")
+
+assert isNumeric("-42.5")
+assert isBinary("0b1010")
+assert isOctal("0o755")
+assert isScientific("1.5E-3")
+
+assert isAscii("hello")
+assert isBlank("   ")
+assert isWhitespace("   ")
+assert not isWhitespace("")
+
+assert isBase16("ff00AB")
+assert isSHA1("da39a3ee5e6b4b0d3255bfef95601890afd80709")
+assert isSHA256("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+assert isJWT("eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0In0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c")
+assert isToken("aB3_-xYz12345678")
+
+assert isMAC("AA:BB:CC:DD:EE:FF")
+assert isHostname("my-host-1.example.com")
+assert isPhoneE164("+1 (201) 555-0123")
+assert isSemVer("2.1.0-rc.1")
 ```
 
 ### Encodings

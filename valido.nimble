@@ -1,6 +1,6 @@
 # Package
 
-version       = "0.1.4"
+version       = "0.2.0"
 author        = "George Lemon"
 description   = "A library of string validators and sanitizers."
 license       = "MIT"
