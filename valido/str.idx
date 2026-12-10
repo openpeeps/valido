@@ -17,5 +17,30 @@ nim	isEmpty	valido/str.html#isEmpty,string	proc isEmpty(input: string): bool		13
 nim	isMin	valido/str.html#isMin,string,int	proc isMin(input: string; min: int): bool		140
 nim	isMax	valido/str.html#isMax,string,int	proc isMax(input: string; max: int): bool		143
 nim	isBetween	valido/str.html#isBetween,string,	proc isBetween(input: string; minMax: (int, int)): bool		146
+nim	isSlug	valido/str.html#isSlug,string	proc isSlug(input: string): bool		153
+nim	isUsername	valido/str.html#isUsername,string,int,int	proc isUsername(input: string; minLen = 3; maxLen = 30): bool		169
+nim	isKebabCase	valido/str.html#isKebabCase,string	proc isKebabCase(input: string): bool		186
+nim	isSnakeCase	valido/str.html#isSnakeCase,string	proc isSnakeCase(input: string): bool		201
+nim	isCamelCase	valido/str.html#isCamelCase,string	proc isCamelCase(input: string): bool		216
+nim	isPascalCase	valido/str.html#isPascalCase,string	proc isPascalCase(input: string): bool		228
+nim	isNumeric	valido/str.html#isNumeric,string	proc isNumeric(input: string): bool		244
+nim	isBinary	valido/str.html#isBinary,string	proc isBinary(input: string): bool		266
+nim	isOctal	valido/str.html#isOctal,string	proc isOctal(input: string): bool		277
+nim	isScientific	valido/str.html#isScientific,string	proc isScientific(input: string): bool		288
+nim	isExactLength	valido/str.html#isExactLength,string,int	proc isExactLength(input: string; length: int): bool		303
+nim	isAscii	valido/str.html#isAscii,string	proc isAscii(input: string): bool		311
+nim	isMultibyte	valido/str.html#isMultibyte,string	proc isMultibyte(input: string): bool		317
+nim	isBlank	valido/str.html#isBlank,string	proc isBlank(input: string): bool		323
+nim	isWhitespace	valido/str.html#isWhitespace,string	proc isWhitespace(input: string): bool		330
+nim	isBase16	valido/str.html#isBase16,string	proc isBase16(input: string): bool		341
+nim	isSHA1	valido/str.html#isSHA1,string	proc isSHA1(input: string): bool		348
+nim	isSHA256	valido/str.html#isSHA256,string	proc isSHA256(input: string): bool		355
+nim	isSHA512	valido/str.html#isSHA512,string	proc isSHA512(input: string): bool		362
+nim	isJWT	valido/str.html#isJWT,string	proc isJWT(input: string): bool		369
+nim	isToken	valido/str.html#isToken,string,int	proc isToken(input: string; minLength = 16): bool		380
+nim	isMAC	valido/str.html#isMAC,string	proc isMAC(input: string): bool		392
+nim	isHostname	valido/str.html#isHostname,string	proc isHostname(input: string): bool		411
+nim	isPhoneE164	valido/str.html#isPhoneE164,string	proc isPhoneE164(input: string): bool		423
+nim	isSemVer	valido/str.html#isSemVer,string	proc isSemVer(input: string): bool		444
 nimgrp	isdigits	valido/str.html#isDigits-procs-all	proc		74
 nimgrp	islowercase	valido/str.html#isLowercase-procs-all	proc		19

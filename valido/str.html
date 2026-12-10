@@ -16,10 +16,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAA3XAAAN1wFCKJt4AAAAB3RJTUUH4QQQEwksSS9ZWwAAAk1JREFUWMPtll2ITVEUx39nn/O7Y5qR8f05wtCUUr6ZIS++8pEnkZInPImneaCQ5METNdOkeFBKUhMPRIkHKfEuUZSUlGlKPN2TrgfncpvmnntnmlEyq1Z7t89/rf9a6+y99oZxGZf/XeIq61EdtgKXgdXA0xrYAvBjOIF1AI9zvjcC74BSpndrJPkBWDScTF8Aa4E3wDlgHbASaANmVqlcCnwHvgDvgVfAJ+AikAAvgfVZwLnSVZHZaOuKoQi3ZOMi4NkYkpe1p4J7A8BpYAD49hfIy/oqG0+hLomiKP2L5L+1ubn5115S+3OAn4EnwBlgMzCjyt6ZAnQCJ4A7wOs88iRJHvw50HoujuPBoCKwHWiosy8MdfZnAdcHk8dxXFJ3VQbQlCTJvRBCGdRbD4M6uc5glpY3eAihpN5S5w12diSEcCCEcKUO4ljdr15T76ur1FDDLIQQ3qv71EdDOe3Kxj3leRXyk+pxdWnFWod6Wt2bY3de3aSuUHcPBVimHs7mK9WrmeOF6lR1o9qnzskh2ar2qm1qizpfXaPeVGdlmGN5pb09qMxz1Xb1kLqgzn1RyH7JUXW52lr5e/Kqi9qpto7V1atuUzfnARrV7jEib1T76gG2qxdGmXyiekkt1GswPTtek0aBfJp6YySGBfWg2tPQ0FAYgf1stUfdmdcjarbYJEniKIq6gY/Aw+zWHAC+p2labGpqiorFYgGYCEzN7oQdQClN07O1/EfDyGgC0ALMBdYAi4FyK+4H3gLPsxfR1zRNi+NP7nH5J+QntnXe5B5mpfQAAAAASUVORK5CYII=">
 
 <!-- CSS -->
-<link rel="stylesheet" type="text/css" href="../nimdoc.out.css?v=2.2.12">
+<link rel="stylesheet" type="text/css" href="../nimdoc.out.css?v=2.4.2">
 
 <!-- JS -->
-<script type="text/javascript" src="../dochack.js?v=2.2.12"></script>
+<script type="text/javascript" src="../dochack.js?v=2.4.2"></script>
 </head>
 <body>
   <div class="document" id="documentId">
@@ -31,28 +31,34 @@
       <div class="row">
   <div class="three columns">
     <div class="theme-select-wrapper">
-      <label for="theme-select">Theme:&nbsp;</label>
-      <select id="theme-select" onchange="setTheme(this.value)">
-        <option value="auto">🌗 Match OS</option>
-        <option value="dark">🌑 Dark</option>
-        <option value="light">🌕 Light</option>
-      </select>
-    </div>
+  <label for="theme-select">Theme:&nbsp;</label>
+  <select id="theme-select" onchange="setTheme(this.value)">
+    <option value="auto">🌗 Match OS</option>
+    <option value="dark">🌑 Dark</option>
+    <option value="light">🌕 Light</option>
+  </select>
+</div>
+
     <div id="global-links">
-      <ul class="simple">
-        <li><a id="indexLink" href="../theindex.html">Index</a></li>
-      </ul>
-    </div>
-    <div id="searchInputDiv">
-      Search: <input type="search" id="searchInput" oninput="search()"/>
-    </div>
-    <div>
-      Group by:
-      <select onchange="groupBy(this.value)">
-        <option value="section">Section</option>
-        <option value="type">Type</option>
-      </select>
-    </div>
+  
+  <ul class="simple">
+  <li><a id="indexLink" href="../theindex.html">Index</a></li>
+</ul>
+
+</div>
+
+      <div id="searchInputDiv">
+  Search: <input type="search" id="searchInput" oninput="search()"/>
+</div>
+
+    <div class="search-groupby">
+  Group by:
+  <select onchange="groupBy(this.value)">
+    <option value="section">Section</option>
+    <option value="type">Type</option>
+  </select>
+</div>
+
     <ul class="simple simple-toc" id="toc-list">
   <li>
   <details open>
@@ -76,12 +82,32 @@
   <li><a class="reference" href="#isAlphaNumeric%2Cstring" title="isAlphaNumeric(input: string; withWhitespaces = false; ws = Whitespace): bool">isAlphaNumeric(input: string; withWhitespaces = false; ws = Whitespace): bool</a></li>
 
 </ul>
+<ul class="simple nested-toc-section">isAscii
+  <li><a class="reference" href="#isAscii%2Cstring" title="isAscii(input: string): bool">isAscii(input: string): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isBase16
+  <li><a class="reference" href="#isBase16%2Cstring" title="isBase16(input: string): bool">isBase16(input: string): bool</a></li>
+
+</ul>
 <ul class="simple nested-toc-section">isBetween
   <li><a class="reference" href="#isBetween%2Cstring%2C" title="isBetween(input: string; minMax: (int, int)): bool">isBetween(input: string; minMax: (int, int)): bool</a></li>
 
 </ul>
+<ul class="simple nested-toc-section">isBinary
+  <li><a class="reference" href="#isBinary%2Cstring" title="isBinary(input: string): bool">isBinary(input: string): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isBlank
+  <li><a class="reference" href="#isBlank%2Cstring" title="isBlank(input: string): bool">isBlank(input: string): bool</a></li>
+
+</ul>
 <ul class="simple nested-toc-section">isBoolean
   <li><a class="reference" href="#isBoolean%2Cstring" title="isBoolean(input: string): bool">isBoolean(input: string): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isCamelCase
+  <li><a class="reference" href="#isCamelCase%2Cstring" title="isCamelCase(input: string): bool">isCamelCase(input: string): bool</a></li>
 
 </ul>
 <ul class="simple nested-toc-section">isDigits
@@ -93,6 +119,10 @@
   <li><a class="reference" href="#isEmpty%2Cstring" title="isEmpty(input: string): bool">isEmpty(input: string): bool</a></li>
 
 </ul>
+<ul class="simple nested-toc-section">isExactLength
+  <li><a class="reference" href="#isExactLength%2Cstring%2Cint" title="isExactLength(input: string; length: int): bool">isExactLength(input: string; length: int): bool</a></li>
+
+</ul>
 <ul class="simple nested-toc-section">isFloat
   <li><a class="reference" href="#isFloat%2Cstring" title="isFloat(input: string): bool">isFloat(input: string): bool</a></li>
 
@@ -101,13 +131,29 @@
   <li><a class="reference" href="#isHexStr%2Cstring" title="isHexStr(input: string): bool">isHexStr(input: string): bool</a></li>
 
 </ul>
+<ul class="simple nested-toc-section">isHostname
+  <li><a class="reference" href="#isHostname%2Cstring" title="isHostname(input: string): bool">isHostname(input: string): bool</a></li>
+
+</ul>
 <ul class="simple nested-toc-section">isInt
   <li><a class="reference" href="#isInt%2Cstring" title="isInt(input: string): bool">isInt(input: string): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isJWT
+  <li><a class="reference" href="#isJWT%2Cstring" title="isJWT(input: string): bool">isJWT(input: string): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isKebabCase
+  <li><a class="reference" href="#isKebabCase%2Cstring" title="isKebabCase(input: string): bool">isKebabCase(input: string): bool</a></li>
 
 </ul>
 <ul class="simple nested-toc-section">isLowercase
   <li><a class="reference" href="#isLowercase%2Cstring" title="isLowercase(input: string): bool">isLowercase(input: string): bool</a></li>
 <li><a class="reference" href="#isLowercase%2Cstring%2Cbool" title="isLowercase(input: string; withWhitespaces: bool; withNumbers = false): bool">isLowercase(input: string; withWhitespaces: bool; withNumbers = false): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isMAC
+  <li><a class="reference" href="#isMAC%2Cstring" title="isMAC(input: string): bool">isMAC(input: string): bool</a></li>
 
 </ul>
 <ul class="simple nested-toc-section">isMax
@@ -118,12 +164,72 @@
   <li><a class="reference" href="#isMin%2Cstring%2Cint" title="isMin(input: string; min: int): bool">isMin(input: string; min: int): bool</a></li>
 
 </ul>
+<ul class="simple nested-toc-section">isMultibyte
+  <li><a class="reference" href="#isMultibyte%2Cstring" title="isMultibyte(input: string): bool">isMultibyte(input: string): bool</a></li>
+
+</ul>
 <ul class="simple nested-toc-section">isNotEmpty
   <li><a class="reference" href="#isNotEmpty%2Cstring" title="isNotEmpty(input: string): bool">isNotEmpty(input: string): bool</a></li>
 
 </ul>
+<ul class="simple nested-toc-section">isNumeric
+  <li><a class="reference" href="#isNumeric%2Cstring" title="isNumeric(input: string): bool">isNumeric(input: string): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isOctal
+  <li><a class="reference" href="#isOctal%2Cstring" title="isOctal(input: string): bool">isOctal(input: string): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isPascalCase
+  <li><a class="reference" href="#isPascalCase%2Cstring" title="isPascalCase(input: string): bool">isPascalCase(input: string): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isPhoneE164
+  <li><a class="reference" href="#isPhoneE164%2Cstring" title="isPhoneE164(input: string): bool">isPhoneE164(input: string): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isScientific
+  <li><a class="reference" href="#isScientific%2Cstring" title="isScientific(input: string): bool">isScientific(input: string): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isSemVer
+  <li><a class="reference" href="#isSemVer%2Cstring" title="isSemVer(input: string): bool">isSemVer(input: string): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isSHA1
+  <li><a class="reference" href="#isSHA1%2Cstring" title="isSHA1(input: string): bool">isSHA1(input: string): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isSHA256
+  <li><a class="reference" href="#isSHA256%2Cstring" title="isSHA256(input: string): bool">isSHA256(input: string): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isSHA512
+  <li><a class="reference" href="#isSHA512%2Cstring" title="isSHA512(input: string): bool">isSHA512(input: string): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isSlug
+  <li><a class="reference" href="#isSlug%2Cstring" title="isSlug(input: string): bool">isSlug(input: string): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isSnakeCase
+  <li><a class="reference" href="#isSnakeCase%2Cstring" title="isSnakeCase(input: string): bool">isSnakeCase(input: string): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isToken
+  <li><a class="reference" href="#isToken%2Cstring%2Cint" title="isToken(input: string; minLength = 16): bool">isToken(input: string; minLength = 16): bool</a></li>
+
+</ul>
 <ul class="simple nested-toc-section">isUppercase
   <li><a class="reference" href="#isUppercase%2Cstring" title="isUppercase(input: string; withWhitespaces, withNumbers = false): bool">isUppercase(input: string; withWhitespaces, withNumbers = false): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isUsername
+  <li><a class="reference" href="#isUsername%2Cstring%2Cint%2Cint" title="isUsername(input: string; minLen = 3; maxLen = 30): bool">isUsername(input: string; minLen = 3; maxLen = 30): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isWhitespace
+  <li><a class="reference" href="#isWhitespace%2Cstring" title="isWhitespace(input: string): bool">isWhitespace(input: string): bool</a></li>
 
 </ul>
 
@@ -188,6 +294,28 @@
 </div>
 
 </div>
+<div id="isAscii-procs-all">
+  <div id="isAscii,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isAscii%2Cstring"><span class="Identifier">isAscii</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input contains only ASCII characters.
+    
+  </dd>
+</div>
+
+</div>
+<div id="isBase16-procs-all">
+  <div id="isBase16,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isBase16%2Cstring"><span class="Identifier">isBase16</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input is Base16 (hex charset, any length).
+    
+  </dd>
+</div>
+
+</div>
 <div id="isBetween-procs-all">
   <div id="isBetween,string,">
   <dt><pre><span class="Keyword">proc</span> <a href="#isBetween%2Cstring%2C"><span class="Identifier">isBetween</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">minMax</span><span class="Other">:</span> <span class="Other">(</span><span class="Identifier">int</span><span class="Other">,</span> <span class="Identifier">int</span><span class="Other">)</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span>
@@ -200,12 +328,45 @@
 </div>
 
 </div>
+<div id="isBinary-procs-all">
+  <div id="isBinary,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isBinary%2Cstring"><span class="Identifier">isBinary</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input is a binary string, with an optional <tt class="docutils literal"><span class="pre"><span class="BinNumber">0b</span></span></tt> / <tt class="docutils literal"><span class="pre"><span class="BinNumber">0B</span></span></tt> prefix.
+    
+  </dd>
+</div>
+
+</div>
+<div id="isBlank-procs-all">
+  <div id="isBlank,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isBlank%2Cstring"><span class="Identifier">isBlank</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input is empty or whitespace-only.
+    
+  </dd>
+</div>
+
+</div>
 <div id="isBoolean-procs-all">
   <div id="isBoolean,string">
   <dt><pre><span class="Keyword">proc</span> <a href="#isBoolean%2Cstring"><span class="Identifier">isBoolean</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
     Determine if given input is a boolean
+    
+  </dd>
+</div>
+
+</div>
+<div id="isCamelCase-procs-all">
+  <div id="isCamelCase,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isCamelCase%2Cstring"><span class="Identifier">isCamelCase</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks camelCase: starts lowercase, alphanumeric only, contains at least one uppercase letter (<tt class="docutils literal"><span class="pre"><span class="Identifier">helloWorld</span></span></tt>).
     
   </dd>
 </div>
@@ -242,6 +403,18 @@
 </div>
 
 </div>
+<div id="isExactLength-procs-all">
+  <div id="isExactLength,string,int">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isExactLength%2Cstring%2Cint"><span class="Identifier">isExactLength</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">length</span><span class="Other">:</span> <span class="Identifier">int</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span>
+    <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input has exactly <tt class="docutils literal"><span class="pre"><span class="Identifier">length</span></span></tt> characters.
+    
+  </dd>
+</div>
+
+</div>
 <div id="isFloat-procs-all">
   <div id="isFloat,string">
   <dt><pre><span class="Keyword">proc</span> <a href="#isFloat%2Cstring"><span class="Identifier">isFloat</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
@@ -264,12 +437,45 @@
 </div>
 
 </div>
+<div id="isHostname-procs-all">
+  <div id="isHostname,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isHostname%2Cstring"><span class="Identifier">isHostname</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input is a valid hostname (single label like <tt class="docutils literal"><span class="pre"><span class="Identifier">localhost</span></span></tt> or dotted). Unlike <tt class="docutils literal"><span class="pre"><span class="Identifier">isDomain</span></span></tt>, no TLD check.
+    
+  </dd>
+</div>
+
+</div>
 <div id="isInt-procs-all">
   <div id="isInt,string">
   <dt><pre><span class="Keyword">proc</span> <a href="#isInt%2Cstring"><span class="Identifier">isInt</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
     Determine if given input is an integer
+    
+  </dd>
+</div>
+
+</div>
+<div id="isJWT-procs-all">
+  <div id="isJWT,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isJWT%2Cstring"><span class="Identifier">isJWT</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input has JWT shape: three non-empty base64url segments joined by dots (signature not verified).
+    
+  </dd>
+</div>
+
+</div>
+<div id="isKebabCase-procs-all">
+  <div id="isKebabCase,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isKebabCase%2Cstring"><span class="Identifier">isKebabCase</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks kebab-case: lowercase alphanumerics joined by single hyphens (<tt class="docutils literal"><span class="pre"><span class="Identifier">hello</span><span class="Operator">-</span><span class="Identifier">world</span><span class="Operator">-</span><span class="DecNumber">2</span></span></tt>).
     
   </dd>
 </div>
@@ -290,6 +496,17 @@
   <dd>
     
     Determine if given input is in lowercase. Optionally, you can allow whitespaces and numbers. TODO ASCII and Unicode support
+    
+  </dd>
+</div>
+
+</div>
+<div id="isMAC-procs-all">
+  <div id="isMAC,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isMAC%2Cstring"><span class="Identifier">isMAC</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input is a MAC address: six groups of two hex digits separated by <tt class="docutils literal"><span class="pre"><span class="Punctuation">:</span></span></tt> or <tt class="docutils literal"><span class="pre"><span class="Operator">-</span></span></tt>, or three groups of four hex digits separated by <tt class="docutils literal"><span class="pre"><span class="Operator">.</span></span></tt> (Cisco style).
     
   </dd>
 </div>
@@ -317,12 +534,156 @@
 </div>
 
 </div>
+<div id="isMultibyte-procs-all">
+  <div id="isMultibyte,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isMultibyte%2Cstring"><span class="Identifier">isMultibyte</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input contains any multibyte (non-ASCII) byte.
+    
+  </dd>
+</div>
+
+</div>
 <div id="isNotEmpty-procs-all">
   <div id="isNotEmpty,string">
   <dt><pre><span class="Keyword">proc</span> <a href="#isNotEmpty%2Cstring"><span class="Identifier">isNotEmpty</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
     
+    
+  </dd>
+</div>
+
+</div>
+<div id="isNumeric-procs-all">
+  <div id="isNumeric,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isNumeric%2Cstring"><span class="Identifier">isNumeric</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input is numeric: optional sign followed by digits with an optional single decimal dot. No exponents (see <tt class="docutils literal"><span class="pre"><span class="Identifier">isScientific</span></span></tt> / <tt class="docutils literal"><span class="pre"><span class="Identifier">isFloat</span></span></tt>).
+    
+  </dd>
+</div>
+
+</div>
+<div id="isOctal-procs-all">
+  <div id="isOctal,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isOctal%2Cstring"><span class="Identifier">isOctal</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input is an octal string, with an optional <tt class="docutils literal"><span class="pre"><span class="OctNumber">0o</span></span></tt> / <tt class="docutils literal"><span class="pre"><span class="OctNumber">0O</span></span></tt> prefix.
+    
+  </dd>
+</div>
+
+</div>
+<div id="isPascalCase-procs-all">
+  <div id="isPascalCase,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isPascalCase%2Cstring"><span class="Identifier">isPascalCase</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks PascalCase: starts uppercase, alphanumeric only, contains at least one lowercase letter (<tt class="docutils literal"><span class="pre"><span class="Identifier">HelloWorld</span></span></tt>).
+    
+  </dd>
+</div>
+
+</div>
+<div id="isPhoneE164-procs-all">
+  <div id="isPhoneE164,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isPhoneE164%2Cstring"><span class="Identifier">isPhoneE164</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input is a plausible E.164 phone number. Allows spaces, dashes, dots and parentheses, with an optional leading <tt class="docutils literal"><span class="pre"><span class="Operator">+</span></span></tt>. Digit count must be 7..15.
+    
+  </dd>
+</div>
+
+</div>
+<div id="isScientific-procs-all">
+  <div id="isScientific,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isScientific%2Cstring"><span class="Identifier">isScientific</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input is a number in scientific notation (<tt class="docutils literal"><span class="pre"><span class="FloatNumber">1e10</span></span></tt>, <tt class="docutils literal"><span class="pre"><span class="FloatNumber">1.5E-3</span></span></tt>, <tt class="docutils literal"><span class="pre"><span class="Operator">-</span><span class="FloatNumber">2e+6</span></span></tt>).
+    
+  </dd>
+</div>
+
+</div>
+<div id="isSemVer-procs-all">
+  <div id="isSemVer,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isSemVer%2Cstring"><span class="Identifier">isSemVer</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input is a semantic version (<tt class="docutils literal"><span class="pre"><span class="FloatNumber">1.2</span><span class="Operator">.</span><span class="DecNumber">3</span></span></tt>, <tt class="docutils literal"><span class="pre"><span class="FloatNumber">1.0</span><span class="Operator">.</span><span class="DecNumber">0</span><span class="Operator">-</span><span class="Identifier">alpha</span></span></tt>, <tt class="docutils literal"><span class="pre"><span class="FloatNumber">2.1</span><span class="Operator">.</span><span class="DecNumber">0</span><span class="Operator">-</span><span class="Identifier">rc</span><span class="Operator">.</span><span class="DecNumber">1</span><span class="Operator">+</span><span class="Identifier">build</span><span class="Operator">.</span><span class="DecNumber">5</span></span></tt>).
+    
+  </dd>
+</div>
+
+</div>
+<div id="isSHA1-procs-all">
+  <div id="isSHA1,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isSHA1%2Cstring"><span class="Identifier">isSHA1</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input is a SHA1 hash (40 hex chars).
+    
+  </dd>
+</div>
+
+</div>
+<div id="isSHA256-procs-all">
+  <div id="isSHA256,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isSHA256%2Cstring"><span class="Identifier">isSHA256</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input is a SHA256 hash (64 hex chars).
+    
+  </dd>
+</div>
+
+</div>
+<div id="isSHA512-procs-all">
+  <div id="isSHA512,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isSHA512%2Cstring"><span class="Identifier">isSHA512</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input is a SHA512 hash (128 hex chars).
+    
+  </dd>
+</div>
+
+</div>
+<div id="isSlug-procs-all">
+  <div id="isSlug,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isSlug%2Cstring"><span class="Identifier">isSlug</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input is a URL-friendly slug: lowercase letters, digits and single hyphens, no leading/trailing or consecutive hyphens.
+    
+  </dd>
+</div>
+
+</div>
+<div id="isSnakeCase-procs-all">
+  <div id="isSnakeCase,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isSnakeCase%2Cstring"><span class="Identifier">isSnakeCase</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks snake_case: lowercase alphanumerics joined by single underscores (<tt class="docutils literal"><span class="pre"><span class="Identifier">hello_world_2</span></span></tt>).
+    
+  </dd>
+</div>
+
+</div>
+<div id="isToken-procs-all">
+  <div id="isToken,string,int">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isToken%2Cstring%2Cint"><span class="Identifier">isToken</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">minLength</span> <span class="Other">=</span> <span class="DecNumber">16</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span>
+    <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input looks like an opaque token/CSRF value: letters, digits, <tt class="docutils literal"><span class="pre"><span class="Operator">-</span></span></tt> and <tt class="docutils literal"><span class="pre"><span class="Identifier">_</span></span></tt>, at least <tt class="docutils literal"><span class="pre"><span class="Identifier">minLength</span></span></tt> chars.
     
   </dd>
 </div>
@@ -340,6 +701,29 @@
 </div>
 
 </div>
+<div id="isUsername-procs-all">
+  <div id="isUsername,string,int,int">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isUsername%2Cstring%2Cint%2Cint"><span class="Identifier">isUsername</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">minLen</span> <span class="Other">=</span> <span class="DecNumber">3</span><span class="Other">;</span> <span class="Identifier">maxLen</span> <span class="Other">=</span> <span class="DecNumber">30</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span>
+    <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input is a generic username: letters, digits, <tt class="docutils literal"><span class="pre"><span class="Identifier">_</span></span></tt>, <tt class="docutils literal"><span class="pre"><span class="Operator">.</span></span></tt> and <tt class="docutils literal"><span class="pre"><span class="Operator">-</span></span></tt>. Must start and end with a letter or digit, with no consecutive symbols. Length defaults to 3..30.
+    
+  </dd>
+</div>
+
+</div>
+<div id="isWhitespace-procs-all">
+  <div id="isWhitespace,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isWhitespace%2Cstring"><span class="Identifier">isWhitespace</span></a><span class="Other">(</span><span class="Identifier">input</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Checks if given input is non-empty and whitespace-only.
+    
+  </dd>
+</div>
+
+</div>
 
   </dl>
 </div>
@@ -350,7 +734,7 @@
       <div class="twelve-columns footer">
         <span class="nim-sprite"></span>
         <br>
-        <small style="color: var(--hint);">Made with Nim. Generated: 2026-10-12 21:44:49 UTC</small>
+        <small style="color: var(--hint);">Made with Nim. Generated: 2026-12-10 20:19:57 UTC</small>
       </div>
     </div>
   </div>
