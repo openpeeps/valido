@@ -123,7 +123,7 @@ test "isIP4 (invalid)":
   check isIP4("127.0.0.1") == false
 
 test "isIP4Reachable (valid)":
-  check isIP4Reachable("38.242.217.25", timeout = 10000) == true
+  check isIP4Reachable("142.251.32.174", timeout = 10000) == true
 
 test "isIP6 (valid)":
   check isIP6("2605:2700:0:3::4713:93e3") == true
